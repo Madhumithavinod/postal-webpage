@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Address Recognition Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #e0f0ff, #f0f7ff);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+header {
+    width: 100%;
+    padding: 30px 20px; /* Reduced height */
+    background: linear-gradient(90deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+header h1 {
+    font-size: 2.2rem; /* Reduced font size */
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+header p {
+    margin-top: 8px;
+    font-size: 1rem; /* Reduced font size */
+    font-weight: 400;
+    color: #ffffff;
+}
+
+/* ---------- Top Cards ---------- */
+.top-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px auto 50px;
+    flex-wrap: wrap;
+    max-width: 960px;
+}
+.card {
+    background: #f4f8ff;
+    border-radius: 20px;
+    padding: 30px 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex: 0 0 400px;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+
+h2 { font-size: 1.8rem; font-weight: 600; color: #1e3c72; margin-bottom: 12px; }
+p { font-size: 1rem; color: #555; margin-bottom: 20px; }
+
+input[type="file"] {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px dashed #1e3c72;
+    width: 100%;
+    font-size: 1rem;
+    cursor: pointer;
+    background: #eaf2ff;
+    margin-bottom: 15px;
+}
+input[type="file"]:hover { border-color: #16345c; background: #dfefff; }
+
+button {
+    background: linear-gradient(90deg, #1e3c72, #2a5298);
+    color: #fff; font-weight: 600; border: none; padding: 12px 25px;
+    border-radius: 10px; cursor: pointer; font-size: 1rem; transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(30,60,114,0.5); }
+#stopForm button { background: linear-gradient(90deg, #d9534f, #e57373); }
+#stopForm button:hover { box-shadow: 0 6px 20px rgba(244,67,54,0.5); }
+
+/* ---------- OCR History ---------- */
+.ocr-history-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 60px;
+}
+.ocr-history-card {
+    background: #f4f8ff;
+    border-radius: 20px;
+    padding: 30px 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    width: 840px; /* double top cards width */
+    max-width: 95vw;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* Important for fixed column widths */
+}
+
+table th, table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+    vertical-align: top;
+    word-break: break-word;
+}
+
+table th {
+    background: #1e3c72;
+    color: white;
+    font-weight: 600;
+}
+
+table tr:hover { background: #e1ecff; }
+
+/* Column widths updated */
+table th:nth-child(1), table td:nth-child(1) { width: 25%; }
+table th:nth-child(2), table td:nth-child(2) { width: 50%; }
+table th:nth-child(3), table td:nth-child(3) { width: 25%; }
+
+footer {
+    margin-top: auto; padding: 25px 15px; text-align: center; color: #555; font-size: 0.9rem;
+}
+footer span { color: #1e3c72; font-weight: 600; }
+
+@media (max-width: 880px) {
+    .top-cards { flex-direction: column; align-items: center; }
+    .card { flex: 0 0 90%; max-width: 90%; }
+    .ocr-history-card { width: 90%; }
+}
+
+@media (max-width: 480px) {
+    header h1 { font-size: 2rem; }
+    header p { font-size: 1rem; }
+    h2 { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🏷 Address Recognition Portal</h1>
+    <p>Extract postal addresses from images or live camera feed efficiently and accurately.</p>
+</header>
+
+<!-- Top two cards -->
+<div class="top-cards">
+    <div class="card">
+        <h2>📤 Upload Image</h2>
+        <p>Select an image of a postal envelope to extract address details automatically.</p>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="option" value="file">
+            <input type="file" name="file" accept="image/*" required>
+            <button type="submit">Upload & Analyze</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>🎥 Live Camera Recognition</h2>
+        <p>Use your camera to scan postal addresses in real-time.</p>
+        <form method="POST">
+            <input type="hidden" name="option" value="camera">
+            <button type="submit">Start Live Camera</button>
+        </form>
+        <form id="stopForm" method="POST" action="/stop_camera" style="margin-top: 15px;">
+            <button type="submit">⏹ Stop Camera</button>
+        </form>
+    </div>
+</div>
+
+<!-- OCR History card -->
+<div class="ocr-history-wrapper">
+    <div class="ocr-history-card">
+        <h2>📜 OCR History</h2>
+        <p>View previously scanned addresses and results.</p>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Address Extracted</th>
+                        <th>Date/Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in ocr_history %}
+                    <tr>
+                        <td>{{ entry.image }}</td>
+                        <td>{{ entry.text }}</td>
+                        <td>{{ entry.time }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" style="text-align:center;">No OCR history yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2025 <span>Smart Postal Address Recognition System</span> — Reliable, Professional, Modern.
+</footer>
+
+</body>
+</html>
